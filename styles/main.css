@@ -1,31 +1,30 @@
 /* ==========================================================================
    Ramanpreet Singh Sandhu — Official Website Stylesheet
-   Palette: Deep Green (#0D4A2B), White (#FFFFFF), Light Green (#2E9E5B),
-            Soft Grey (#F4F6F5)
+   Palette: Blue (#0054A5), White (#FFFFFF), Light Blue, Soft Grey
    Typography: Poppins (Headings), Inter (Body), Noto Sans Gurmukhi (Punjabi)
    ========================================================================== */
 
 :root {
-  --green-950: #062515;
-  --green-900: #08331D;
-  --green-800: #0D4A2B;
-  --green-700: #145F39;
-  --green-600: #1E7A4A;
-  --green-500: #2E9E5B;
-  --green-200: #BFE6CE;
-  --green-100: #E8F5EE;
-  --green-50: #F3FAF6;
+  --green-950: #06213D;
+  --green-900: #003B72;
+  --green-800: #0054A5;
+  --green-700: #0068B9;
+  --green-600: #0C67B4;
+  --green-500: #176FB8;
+  --green-200: #B9D7F2;
+  --green-100: #DCEBFA;
+  --green-50: #F1F7FD;
 
   --white: #FFFFFF;
-  --grey-50: #F6F8F7;
-  --grey-100: #ECF0ED;
-  --grey-200: #D8E0DB;
-  --grey-300: #BAC6BF;
+  --grey-50: #F7F9FC;
+  --grey-100: #EEF2F6;
+  --grey-200: #DCE3EA;
+  --grey-300: #C4CED9;
 
-  --text-900: #122019;
-  --text-700: #2D3D35;
-  --text-600: #4A5A52;
-  --text-500: #62736A;
+  --text-900: #16202B;
+  --text-700: #34465A;
+  --text-600: #526274;
+  --text-500: #6B7A8A;
 
   --font-heading: 'Poppins', 'Noto Sans Gurmukhi', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', 'Noto Sans Gurmukhi', system-ui, -apple-system, sans-serif;
@@ -35,9 +34,9 @@
   --radius-lg: 20px;
   --radius-pill: 9999px;
 
-  --shadow-sm: 0 2px 8px rgba(8, 51, 29, 0.06);
-  --shadow-md: 0 10px 30px rgba(8, 51, 29, 0.08);
-  --shadow-lg: 0 20px 48px rgba(8, 51, 29, 0.14);
+  --shadow-sm: 0 2px 8px rgba(0, 84, 165, 0.06);
+  --shadow-md: 0 10px 30px rgba(0, 84, 165, 0.08);
+  --shadow-lg: 0 20px 48px rgba(0, 84, 165, 0.14);
 
   --container-max: 1200px;
   --header-height: 76px;
@@ -221,7 +220,7 @@ p {
 .btn--primary {
   background-color: var(--green-800);
   color: var(--white);
-  box-shadow: 0 6px 18px rgba(13, 74, 43, 0.22);
+  box-shadow: 0 6px 18px rgba(0, 84, 165, 0.22);
 }
 
 .btn--primary:hover {
@@ -232,11 +231,11 @@ p {
 .btn--accent {
   background-color: var(--green-500);
   color: var(--white);
-  box-shadow: 0 6px 20px rgba(46, 158, 91, 0.3);
+  box-shadow: 0 6px 20px rgba(23, 111, 184, 0.3);
 }
 
 .btn--accent:hover {
-  background-color: #26894d;
+  background-color: #0C67B4;
   transform: translateY(-2px);
 }
 
@@ -315,7 +314,7 @@ p {
   font-size: 1.05rem;
   letter-spacing: 0.04em;
   flex-shrink: 0;
-  border: 1px solid rgba(46, 158, 91, 0.4);
+  border: 1px solid rgba(23, 111, 184, 0.4);
 }
 
 .brand-text {
@@ -476,7 +475,7 @@ p {
 .hero {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 85% 20%, rgba(46, 158, 91, 0.22) 0%, transparent 45%),
+  background: radial-gradient(circle at 85% 20%, rgba(23, 111, 184, 0.22) 0%, transparent 45%),
               linear-gradient(135deg, var(--green-950) 0%, var(--green-900) 45%, var(--green-800) 100%);
   color: var(--white);
   padding-block: clamp(3.5rem, 6vw, 5.5rem);
@@ -507,8 +506,8 @@ p {
   gap: 0.5rem;
   padding: 0.4rem 0.95rem;
   border-radius: var(--radius-pill);
-  background-color: rgba(46, 158, 91, 0.2);
-  border: 1px solid rgba(191, 230, 206, 0.3);
+  background-color: rgba(23, 111, 184, 0.2);
+  border: 1px solid rgba(185, 215, 242, 0.3);
   color: var(--green-200);
   font-size: 0.85rem;
   font-weight: 600;
@@ -519,7 +518,7 @@ p {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #5CE08F;
+  background-color: #72B7F2;
 }
 
 .hero-title {
@@ -590,7 +589,7 @@ p {
 .hero-portrait-card img {
   width: 100%;
   height: auto;
-  aspect-ratio: 5 / 6;
+  aspect-ratio: 2 / 3;
   object-fit: cover;
   object-position: center top;
 }
@@ -848,7 +847,7 @@ p {
   left: 0.85rem;
   padding: 0.25rem 0.7rem;
   border-radius: var(--radius-pill);
-  background-color: rgba(8, 51, 29, 0.88);
+  background-color: rgba(0, 59, 114, 0.88);
   color: var(--white);
   font-size: 0.75rem;
   font-weight: 600;
@@ -978,7 +977,7 @@ p {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background-color: rgba(6, 25, 15, 0.88);
+  background-color: rgba(6, 33, 61, 0.88);
   backdrop-filter: blur(6px);
   display: none;
   align-items: center;
@@ -1109,11 +1108,9 @@ p {
   font-size: 1.0625rem;
 }
 
-.contact-grid {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: clamp(2rem, 4vw, 3.25rem);
-  align-items: start;
+.contact-email-content {
+  max-width: 720px;
+  margin-inline: auto;
 }
 
 .contact-info-list {
@@ -1156,6 +1153,12 @@ p {
   font-weight: 600;
   color: var(--text-900);
   margin-bottom: 0.15rem;
+}
+
+.contact-info-value a {
+  color: var(--green-800);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 .contact-info-note {
@@ -1210,7 +1213,7 @@ p {
 .form-control:focus {
   outline: none;
   border-color: var(--green-500);
-  box-shadow: 0 0 0 3px rgba(46, 158, 91, 0.16);
+  box-shadow: 0 0 0 3px rgba(23, 111, 184, 0.16);
 }
 
 .form-control.is-invalid {
@@ -1268,31 +1271,6 @@ p {
   background-color: #FEF3F2;
   border: 1px solid #FECDCA;
   color: #912018;
-}
-
-.map-frame-wrap {
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--grey-200);
-  box-shadow: var(--shadow-sm);
-  background: var(--white);
-}
-
-.map-frame {
-  width: 100%;
-  height: 360px;
-  border: 0;
-  display: block;
-}
-
-.map-bar {
-  padding: 1rem 1.35rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  border-top: 1px solid var(--grey-100);
 }
 
 /* ==========================================================================
@@ -1377,10 +1355,6 @@ p {
 @media (max-width: 1024px) {
   .hero-grid,
   .about-grid,
-  .contact-grid {
-    grid-template-columns: 1fr;
-  }
-
   .hero-portrait-wrap {
     max-width: 440px;
   }
