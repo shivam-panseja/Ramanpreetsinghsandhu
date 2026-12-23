@@ -5,16 +5,11 @@
  * - Scroll header elevation & IntersectionObserver reveal animations
  * - Activity & Gallery category filtering
  * - Accessible Photo Lightbox modal
- * - Contact form validation, spam protection & submission feedback
  */
 (function () {
   "use strict";
 
   const STORAGE_LANG_KEY = "rss_preferred_lang";
-
-  // Optional: Configure a real form endpoint (e.g., Formspree / Web3Forms) before deployment.
-  const FORM_ENDPOINT = "";
-  const OFFICE_EMAIL_FALLBACK = "office@ramanpreetsandhu.in";
 
   /* --------------------------------------------------------------------------
      1. Language Switcher (EN / PA)
@@ -228,142 +223,6 @@
     });
   }
 
-  /* --------------------------------------------------------------------------
-     6. Contact Form Validation & Submission
-     -------------------------------------------------------------------------- */
-  function initContactForm() {
-    const form = document.getElementById("contactForm");
-    if (!form) return;
-
-    const statusBox = document.getElementById("formStatus");
-    const submitBtn = document.getElementById("submitBtn");
-
-    function setError(fieldId, message) {
-      const input = document.getElementById(fieldId);
-      const err = document.getElementById(fieldId + "Error");
-      if (input) input.classList.toggle("is-invalid", Boolean(message));
-      if (err) err.textContent = message || "";
-    }
-
-    function validate() {
-      let valid = true;
-      const name = form.fullName.value.trim();
-      const mobile = form.mobile.value.trim();
-      const email = form.email.value.trim();
-      const subject = form.subject.value.trim();
-      const message = form.message.value.trim();
-      const consent = form.consent.checked;
-
-      if (name.length < 2) {
-        setError("fullName", "Please enter your full name.");
-        valid = false;
-      } else {
-        setError("fullName", "");
-      }
-
-      const digits = mobile.replace(/\D/g, "");
-      if (digits.length < 10 || digits.length > 13) {
-        setError("mobile", "Please enter a valid 10-digit mobile number.");
-        valid = false;
-      } else {
-        setError("mobile", "");
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        setError("email", "Please enter a valid email address.");
-        valid = false;
-      } else {
-        setError("email", "");
-      }
-
-      if (!subject) {
-        setError("subject", "Please select a subject.");
-        valid = false;
-      } else {
-        setError("subject", "");
-      }
-
-      if (message.length < 10) {
-        setError("message", "Please enter at least 10 characters in your message.");
-        valid = false;
-      } else {
-        setError("message", "");
-      }
-
-      if (!consent) {
-        setError("consent", "Please accept the privacy consent to continue.");
-        valid = false;
-      } else {
-        setError("consent", "");
-      }
-
-      return valid;
-    }
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      statusBox.className = "form-status";
-      statusBox.textContent = "";
-
-      // Honeypot spam protection
-      if (form.website && form.website.value.trim() !== "") {
-        return;
-      }
-
-      if (!validate()) {
-        statusBox.className = "form-status form-status--error is-visible";
-        statusBox.textContent = "Please review the highlighted fields above and try again.";
-        return;
-      }
-
-      const payload = {
-        fullName: form.fullName.value.trim(),
-        mobile: form.mobile.value.trim(),
-        email: form.email.value.trim(),
-        subject: form.subject.value.trim(),
-        message: form.message.value.trim()
-      };
-
-      submitBtn.disabled = true;
-
-      try {
-        if (FORM_ENDPOINT) {
-          const res = await fetch(FORM_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error("Request failed");
-
-          statusBox.className = "form-status form-status--success is-visible";
-          statusBox.textContent =
-            "Thank you. Your message has been sent to the office. We will respond at the earliest opportunity.";
-          form.reset();
-        } else {
-          // Preview mode when backend endpoint is awaiting official office email setup
-          const mailSubject = encodeURIComponent(`[Website Enquiry] ${payload.subject} — ${payload.fullName}`);
-          const mailBody = encodeURIComponent(
-            `Name: ${payload.fullName}\nMobile: ${payload.mobile}\nEmail: ${payload.email}\nSubject: ${payload.subject}\n\nMessage:\n${payload.message}`
-          );
-
-          statusBox.className = "form-status form-status--success is-visible";
-          statusBox.innerHTML =
-            `<strong>Enquiry validated!</strong> Your message from <strong>${payload.fullName.replace(/</g, "&lt;")}</strong> is ready. ` +
-            `Once the official office email endpoint is configured, submissions will send directly from this page. ` +
-            `Meanwhile, you can also <a href="mailto:${OFFICE_EMAIL_FALLBACK}?subject=${mailSubject}&body=${mailBody}" style="text-decoration:underline;font-weight:600;">open this message in your email app</a>.`;
-          form.reset();
-        }
-      } catch (_err) {
-        statusBox.className = "form-status form-status--error is-visible";
-        statusBox.textContent =
-          "Unable to send right now. Please try again shortly or contact the office directly via email/phone.";
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", () => {
     if (typeof window.renderSharedLayout === "function") {
       window.renderSharedLayout();
@@ -374,6 +233,5 @@
     initFilterGroup("activitiesFilter", "#activitiesGrid .card");
     initFilterGroup("galleryFilter", "#galleryGrid .gallery-item");
     initLightbox();
-    initContactForm();
   });
 })();

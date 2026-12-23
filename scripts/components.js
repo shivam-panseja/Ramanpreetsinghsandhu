@@ -41,7 +41,7 @@
                 <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
                 <button type="button" class="lang-btn" data-lang="pa" aria-pressed="false">ਪੰਜਾਬੀ</button>
               </div>
-              <a href="contact.html" class="btn btn--primary btn--sm" data-i18n="nav_cta">Get in Touch</a>
+              <a href="mailto:info@ramanpreetsinghsandhu.com" class="btn btn--primary btn--sm" data-i18n="nav_cta">Get in Touch</a>
               <button
                 type="button"
                 id="menuToggle"
@@ -68,7 +68,7 @@
             <li><a href="${anchorPrefix}#media" class="nav-mobile-link" data-i18n="nav_media">News &amp; Media</a></li>
             <li><a href="contact.html" class="nav-mobile-link ${page === "contact" ? "is-active" : ""}" data-i18n="nav_contact">Contact</a></li>
           </ul>
-          <a href="contact.html" class="btn btn--primary" style="width:100%;" data-i18n="nav_cta">Get in Touch</a>
+          <a href="mailto:info@ramanpreetsinghsandhu.com" class="btn btn--primary" style="width:100%;" data-i18n="nav_cta">Get in Touch</a>
         </nav>
       `;
     }
@@ -105,9 +105,7 @@
               <div>
                 <h2 class="footer-title" data-i18n="footer_office">Office Details</h2>
                 <ul class="footer-links">
-                  <li data-i18n="footer_office_addr">Guru Har Sahai, Dist. Ferozepur, Punjab (Exact address pending confirmation)</li>
-                  <li data-i18n="footer_office_phone">Phone: Pending office confirmation</li>
-                  <li data-i18n="footer_office_email">Email: Pending office confirmation</li>
+                  <li><a href="mailto:info@ramanpreetsinghsandhu.com" data-i18n="footer_office_email">Email: info@ramanpreetsinghsandhu.com</a></li>
                 </ul>
               </div>
 
